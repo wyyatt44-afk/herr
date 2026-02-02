@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        padding: 30px 20px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 120px;
+    }
+
+    button {
+        width: 120px;
+        padding: 14px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        touch-action: manipulation;
+    }
+
+    #yesBtn {
+        background: #ff1e56;
+        color: white;
+    }
+
+    #yesBtn:active {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #333;
+        color: white;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 60px;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 45px;
+        height: 60px;
+        border-radius: 50%;
+        opacity: 0.85;
+        animation: float 12s linear infinite;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        width: 2px;
+        height: 25px;
+        background: white;
+        transform: translateX(-50%);
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-120vh); }
+    }
+
+    /* Success screen */
+    .success {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .success h1 {
+        font-size: clamp(2rem, 6vw, 3rem);
+    }
+
+    .success p {
+        font-size: clamp(1.1rem, 4vw, 1.4rem);
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? 💕</h1>
+    <p>I promise chocolates, love & good vibes 😘</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<!-- Balloons -->
+<div class="balloon" style="left:15%; background:#ff1e56;"></div>
+<div class="balloon" style="left:40%; background:#ff758f; animation-duration:14s;"></div>
+<div class="balloon" style="left:65%; background:#ff4d6d; animation-duration:11s;"></div>
+<div class="balloon" style="left:85%; background:#ffb3c6; animation-duration:13s;"></div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    function moveNoButton() {
+        const padding = 20;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Mobile (touch)
+    noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div class="success">
+                <h1>Yayyy!!! 💕🎉</h1>
+                <p>You just made my heart smile 😍</p>
+                <p>Happy Valentine’s Day 💘</p>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
